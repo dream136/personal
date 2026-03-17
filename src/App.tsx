@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Terminal, ChevronDown } from 'lucide-react';
 
 // 全局括号光标组件
@@ -526,27 +526,27 @@ const Awards = () => {
 
   const awards = [
     // 左侧：个人奖项
-    { title: "全国大学生数字素养与技能大赛 团队全国特等奖", level: "platinum", rank: "特等", pos: { left: "2%", top: "4%" }, delay: "delay-1" },
-    { title: "机器人及人工智能大赛 全国一等奖", level: "gold", rank: "一等", pos: { left: "17%", top: "1%" }, delay: "delay-2" },
-    { title: "全国大学生数字素养与技能大赛 个人全国二等奖", level: "silver", rank: "二等", pos: { left: "33%", top: "6%" }, delay: "delay-3" },
-    { title: "计算机设计大赛 全国二等奖", level: "silver", rank: "二等", pos: { left: "3%", top: "25%" }, delay: "delay-4" },
-    { title: "三维数字化创新设计大赛 全国二等奖", level: "silver", rank: "二等", pos: { left: "18%", top: "21%" }, delay: "delay-5" },
-    { title: "大学生创新发明大赛 全国二等奖", level: "silver", rank: "二等", pos: { left: "33%", top: "27%" }, delay: "delay-6" },
-    { title: "中国国际大学生创新大赛 铜奖", level: "bronze", rank: "铜奖", pos: { left: "2%", top: "46%" }, delay: "delay-7" },
-    { title: "睿抗机器人开发者大赛 三等奖", level: "bronze", rank: "三等", pos: { left: "18%", top: "42%" }, delay: "delay-8" },
-    { title: "大学生创新发明大赛 西南赛区二等奖", level: "silver", rank: "二等", pos: { left: "34%", top: "48%" }, delay: "delay-9" },
-    { title: "机器人及人工智能大赛 重庆赛区一等奖", level: "gold", rank: "一等", pos: { left: "2%", top: "67%" }, delay: "delay-10" },
-    { title: "ICAN大赛 重庆市二等奖", level: "silver", rank: "二等", pos: { left: "18%", top: "63%" }, delay: "delay-11" },
-    { title: "三好学生", level: "gold", rank: "荣誉", pos: { left: "34%", top: "69%" }, delay: "delay-12" },
+    { title: "全国大学生数字素养与技能大赛 团队全国特等奖", level: "platinum", rank: "特等", pos: { left: "2%", top: "10%" }, delay: "delay-1" },
+    { title: "机器人及人工智能大赛 全国一等奖", level: "gold", rank: "一等", pos: { left: "20%", top: "7%" }, delay: "delay-2" },
+    { title: "全国大学生数字素养与技能大赛 个人全国二等奖", level: "silver", rank: "二等", pos: { left: "35%", top: "14%" }, delay: "delay-3" },
+    { title: "计算机设计大赛 全国二等奖", level: "silver", rank: "二等", pos: { left: "4%", top: "30%" }, delay: "delay-4" },
+    { title: "三维数字化创新设计大赛 全国二等奖", level: "silver", rank: "二等", pos: { left: "21%", top: "24%" }, delay: "delay-5" },
+    { title: "大学生创新发明大赛 全国二等奖", level: "silver", rank: "二等", pos: { left: "36%", top: "34%" }, delay: "delay-6" },
+    { title: "中国国际大学生创新大赛 铜奖", level: "bronze", rank: "铜奖", pos: { left: "3%", top: "49%" }, delay: "delay-7" },
+    { title: "睿抗机器人开发者大赛 三等奖", level: "bronze", rank: "三等", pos: { left: "19%", top: "44%" }, delay: "delay-8" },
+    { title: "大学生创新发明大赛 西南赛区二等奖", level: "silver", rank: "二等", pos: { left: "35%", top: "55%" }, delay: "delay-9" },
+    { title: "机器人及人工智能大赛 重庆赛区一等奖", level: "gold", rank: "一等", pos: { left: "4%", top: "72%" }, delay: "delay-10" },
+    { title: "ICAN大赛 重庆市二等奖", level: "silver", rank: "二等", pos: { left: "21%", top: "66%" }, delay: "delay-11" },
+    { title: "三好学生", level: "gold", rank: "荣誉", pos: { left: "36%", top: "77%" }, delay: "delay-12" },
 
     // 右侧：指导学生比赛奖项
-    { title: "第九届全国青少年无人机大赛（重庆市赛）三等奖", level: "bronze", rank: "三等", pos: { left: "56%", top: "6%" }, delay: "delay-13" },
-    { title: "首届重庆市中小学生STEM实践大赛 二等奖", level: "silver", rank: "二等", pos: { left: "75%", top: "11%" }, delay: "delay-14" },
-    { title: "第四十届青少年科技创新大赛 二等奖", level: "silver", rank: "二等", pos: { left: "58%", top: "30%" }, delay: "delay-15" },
-    { title: "第四十届青少年科技创新大赛 二等奖", level: "silver", rank: "二等", pos: { left: "76%", top: "35%" }, delay: "delay-16" },
-    { title: "25年沙坪坝区中小学生科技节三阶魔方竞速个人赛 第一名", level: "gold", rank: "第一", pos: { left: "57%", top: "53%" }, delay: "delay-17" },
-    { title: "25年沙坪坝区中小学生科技节三阶魔方竞速个人赛 第三名", level: "bronze", rank: "第三", pos: { left: "75%", top: "58%" }, delay: "delay-18" },
-    { title: "VEX V5RC 重庆市二等奖", level: "silver", rank: "二等", pos: { left: "61%", top: "75%" }, delay: "delay-19" },
+    { title: "第九届全国青少年无人机大赛（重庆市赛）三等奖", level: "bronze", rank: "三等", pos: { left: "57%", top: "9%" }, delay: "delay-13" },
+    { title: "首届重庆市中小学生STEM实践大赛 二等奖", level: "silver", rank: "二等", pos: { left: "75%", top: "15%" }, delay: "delay-14" },
+    { title: "第四十届青少年科技创新大赛 二等奖", level: "silver", rank: "二等", pos: { left: "58%", top: "33%" }, delay: "delay-15" },
+    { title: "第四十届青少年科技创新大赛 二等奖", level: "silver", rank: "二等", pos: { left: "77%", top: "41%" }, delay: "delay-16" },
+    { title: "25年沙坪坝区中小学生科技节三阶魔方竞速个人赛 第一名", level: "gold", rank: "第一", pos: { left: "56%", top: "57%" }, delay: "delay-17" },
+    { title: "25年沙坪坝区中小学生科技节三阶魔方竞速个人赛 第三名", level: "bronze", rank: "第三", pos: { left: "74%", top: "64%" }, delay: "delay-18" },
+    { title: "VEX V5RC 重庆市二等奖", level: "silver", rank: "二等", pos: { left: "61%", top: "80%" }, delay: "delay-19" },
   ];
 
   const getLevelStyle = (level: string) => {
@@ -626,7 +626,7 @@ const Awards = () => {
         className="absolute inset-0 pointer-events-none spotlight opacity-0 group-hover/section:opacity-100 z-0"
       />
 
-      <div className="w-full max-w-7xl mx-auto relative z-10 flex h-full flex-col py-8 md:py-10">
+      <div className="w-full max-w-7xl mx-auto relative z-10 flex h-full flex-col pt-16 md:pt-20 pb-8 md:pb-10">
 
         {/* 标题 */}
         <motion.div
@@ -643,7 +643,7 @@ const Awards = () => {
 
         {/* 悬浮卡片 */}
         <div className="awards-cards relative flex-1 min-h-[340px] md:min-h-[420px] lg:min-h-[460px] mb-6 md:mb-8">
-          <div className="pointer-events-none absolute inset-x-0 top-0 hidden md:flex items-center z-20">
+          <div className="pointer-events-none absolute inset-x-0 top-3 hidden md:flex items-center z-20">
             <div className="w-1/2 pr-6">
               <div className="flex items-center gap-3">
                 <div className="h-px flex-1 bg-gradient-to-r from-transparent via-cyan-400/70 to-cyan-400/20" />
@@ -657,7 +657,7 @@ const Awards = () => {
               </div>
             </div>
           </div>
-          <div className="pointer-events-none absolute top-8 bottom-2 left-1/2 -translate-x-1/2 hidden md:block w-px bg-gradient-to-b from-transparent via-gray-600/70 to-transparent z-10" />
+          <div className="pointer-events-none absolute top-12 bottom-2 left-1/2 -translate-x-1/2 hidden md:block w-px bg-gradient-to-b from-transparent via-gray-600/70 to-transparent z-10" />
           {awards.map((award, index) => {
             const style = getLevelStyle(award.level);
             return (
@@ -996,7 +996,76 @@ const Projects = () => {
   );
 };
 
+type TorchProps = {
+  lit: boolean;
+  interactive?: boolean;
+  showText?: boolean;
+  autoCloseOnLeave?: boolean;
+  onToggle?: (next: boolean) => void;
+};
+
+const Torch = ({ lit, interactive = false, showText = false, autoCloseOnLeave = false, onToggle }: TorchProps) => {
+  const handleLeave = () => {
+    if (interactive && autoCloseOnLeave) onToggle?.(false);
+  };
+
+  return (
+    <label
+      className="torch-container"
+      onMouseLeave={handleLeave}
+      onTouchCancel={handleLeave}
+      onPointerLeave={handleLeave}
+    >
+      {showText ? <div className="simple-text">点亮它</div> : null}
+      <input
+        type="checkbox"
+        checked={lit}
+        onChange={interactive ? (e) => onToggle?.(e.target.checked) : undefined}
+        readOnly={!interactive}
+        tabIndex={interactive ? 0 : -1}
+        aria-label={interactive ? '点亮或熄灭火把' : undefined}
+      />
+      <div className="checkmark"></div>
+      <div className="torch">
+        <div className="head">
+          <div className="face top">
+            <div></div><div></div><div></div><div></div>
+          </div>
+          <div className="face left">
+            <div></div><div></div><div></div><div></div>
+          </div>
+          <div className="face right">
+            <div></div><div></div><div></div><div></div>
+          </div>
+        </div>
+        <div className="stick">
+          <div className="side side-left">
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+          </div>
+          <div className="side side-right">
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+          </div>
+        </div>
+      </div>
+    </label>
+  );
+};
+
 const Closing = () => {
+  const [isTorchLit, setIsTorchLit] = useState(false);
+  const sideTorchConfigs = [
+    { key: 'torch-left-inner', x: -174 },
+    { key: 'torch-left-outer', x: -302 },
+    { key: 'torch-right-inner', x: 174 },
+    { key: 'torch-right-outer', x: 302 }
+  ];
+
   return (
     <section id="contact" className="snap-section bg-closing h-screen flex flex-col justify-center items-center text-center px-6 border-t border-gray-800/50 relative">
       <motion.div
@@ -1028,40 +1097,41 @@ const Closing = () => {
             stiffness: 100,
             damping: 15
           }}
-          className="mt-32 mb-12"
+          className="mt-32 mb-12 torch-stage"
         >
-          <label className="torch-container">
-            <div className="simple-text">点亮它</div>
-            <input defaultChecked type="checkbox" />
-            <div className="checkmark"></div>
-            <div className="torch">
-              <div className="head">
-                <div className="face top">
-                  <div></div><div></div><div></div><div></div>
-                </div>
-                <div className="face left">
-                  <div></div><div></div><div></div><div></div>
-                </div>
-                <div className="face right">
-                  <div></div><div></div><div></div><div></div>
-                </div>
-              </div>
-              <div className="stick">
-                <div className="side side-left">
-                  <div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div>
-                </div>
-                <div className="side side-right">
-                  <div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div>
-                </div>
-              </div>
-            </div>
-          </label>
+          <AnimatePresence initial={false}>
+            {isTorchLit ? (
+              sideTorchConfigs.map((torchCfg, index) => {
+                const direction = Math.sign(torchCfg.x);
+                return (
+                  <motion.div
+                    key={torchCfg.key}
+                    className="torch-clone"
+                    initial={{ opacity: 0, scale: 0.56, x: direction * 56, y: 16, filter: 'blur(5px)' }}
+                    animate={{ opacity: 1, scale: 1, x: torchCfg.x, y: 0, filter: 'blur(0px)' }}
+                    exit={{ opacity: 0, scale: 0.55, x: direction * 56, y: 16, filter: 'blur(6px)' }}
+                    transition={{
+                      type: 'spring',
+                      stiffness: 210,
+                      damping: 22,
+                      mass: 0.8,
+                      delay: index * 0.03
+                    }}
+                  >
+                    <Torch lit={true} />
+                  </motion.div>
+                );
+              })
+            ) : null}
+          </AnimatePresence>
+
+          <Torch
+            lit={isTorchLit}
+            interactive={true}
+            showText={true}
+            autoCloseOnLeave={true}
+            onToggle={setIsTorchLit}
+          />
         </motion.div>
 
         <motion.p

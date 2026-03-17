@@ -152,6 +152,36 @@ body {
   user-select: none;
 }
 
+.torch-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 176px;
+}
+
+.torch-stage > .torch-container {
+  z-index: 2;
+}
+
+.torch-clone {
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+  transform-origin: center bottom;
+}
+
+.torch-clone .torch-container {
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .torch-stage {
+    min-height: 186px;
+  }
+}
+
 .torch-container .simple-text {
   position: absolute;
   bottom: -40px;
