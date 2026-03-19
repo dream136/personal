@@ -32,15 +32,45 @@ async function compressAllImages() {
       const originalStat = await fs.stat(inputPath);
       const originalSize = originalStat.size;
 
-      // 压缩
-      await sharp(inputPath)
-        .resize(1920, 1080, {
-          fit: 'inside',
-          withoutEnlargement: true
-        })
-        .jpeg({ quality: 80, mozjpeg: true })
-        .png({ compressionLevel: 8 })
-        .toFile(outputPath);
+      // 压缩 - 限制最大宽度 800px，质量降低确保不超过500KB
+      const targetSize = 500 * 1024; // 500KB
+      let quality = 80;
+      let compressedBuffer;
+      let width = 800;
+
+      // 先尝试 800px + 质量80
+      compressedBuffer = await sharp(inputPath)
+        .resize(width, width, { fit: 'inside', withoutEnlargement: true })
+        .jpeg({ quality, mozjpeg: true })
+        .toBuffer();
+
+      // 如果还是超过500KB，逐步降低质量
+      while (compressedBuffer.length > targetSize && quality > 30) {
+        quality -= 10;
+        compressedBuffer = await sharp(inputPath)
+          .resize(width, width, { fit: 'inside', withoutEnlargement: true })
+          .jpeg({ quality, mozjpeg: true })
+          .toBuffer();
+      }
+
+      // 如果质量降到30还是超过500KB，缩小尺寸
+      if (compressedBuffer.length > targetSize) {
+        width = 600;
+        compressedBuffer = await sharp(inputPath)
+          .resize(width, width, { fit: 'inside', withoutEnlargement: true })
+          .jpeg({ quality: 70, mozjpeg: true })
+          .toBuffer();
+      }
+
+      if (compressedBuffer.length > targetSize) {
+        width = 400;
+        compressedBuffer = await sharp(inputPath)
+          .resize(width, width, { fit: 'inside', withoutEnlargement: true })
+          .jpeg({ quality: 70, mozjpeg: true })
+          .toBuffer();
+      }
+
+      await fs.writeFile(outputPath, compressedBuffer);
 
       // 获取压缩后大小
       const compressedStat = await fs.stat(outputPath);
