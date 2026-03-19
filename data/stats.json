@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "id": "stat-001", "value": "12", "label": "个人奖项", "color": "cyan" },
+    { "id": "stat-002", "value": "7", "label": "学生获奖", "color": "amber" },
+    { "id": "stat-003", "value": "10+", "label": "指导学生竞赛奖项", "color": "purple" },
+    { "id": "stat-004", "value": "100+", "label": "累计授课", "color": "green" }
+  ]
+}

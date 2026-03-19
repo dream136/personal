@@ -1,0 +1,23 @@
+{
+  "items": [
+    { "id": "award-001", "title": "全国大学生数字素养与技能大赛 团队全国特等奖", "level": "platinum", "rank": "特等", "pos": { "left": "2%", "top": "10%" }, "delay": "delay-1", "category": "personal" },
+    { "id": "award-002", "title": "机器人及人工智能大赛 全国一等奖", "level": "gold", "rank": "一等", "pos": { "left": "20%", "top": "7%" }, "delay": "delay-2", "category": "personal" },
+    { "id": "award-003", "title": "全国大学生数字素养与技能大赛 个人全国二等奖", "level": "silver", "rank": "二等", "pos": { "left": "35%", "top": "14%" }, "delay": "delay-3", "category": "personal" },
+    { "id": "award-004", "title": "计算机设计大赛 全国二等奖", "level": "silver", "rank": "二等", "pos": { "left": "4%", "top": "30%" }, "delay": "delay-4", "category": "personal" },
+    { "id": "award-005", "title": "三维数字化创新设计大赛 全国二等奖", "level": "silver", "rank": "二等", "pos": { "left": "21%", "top": "24%" }, "delay": "delay-5", "category": "personal" },
+    { "id": "award-006", "title": "大学生创新发明大赛 全国二等奖", "level": "silver", "rank": "二等", "pos": { "left": "36%", "top": "34%" }, "delay": "delay-6", "category": "personal" },
+    { "id": "award-007", "title": "中国国际大学生创新大赛 铜奖", "level": "bronze", "rank": "铜奖", "pos": { "left": "3%", "top": "49%" }, "delay": "delay-7", "category": "personal" },
+    { "id": "award-008", "title": "睿抗机器人开发者大赛 三等奖", "level": "bronze", "rank": "三等", "pos": { "left": "19%", "top": "44%" }, "delay": "delay-8", "category": "personal" },
+    { "id": "award-009", "title": "大学生创新发明大赛 西南赛区二等奖", "level": "silver", "rank": "二等", "pos": { "left": "35%", "top": "55%" }, "delay": "delay-9", "category": "personal" },
+    { "id": "award-010", "title": "机器人及人工智能大赛 重庆赛区一等奖", "level": "gold", "rank": "一等", "pos": { "left": "4%", "top": "72%" }, "delay": "delay-10", "category": "personal" },
+    { "id": "award-011", "title": "ICAN大赛 重庆市二等奖", "level": "silver", "rank": "二等", "pos": { "left": "21%", "top": "66%" }, "delay": "delay-11", "category": "personal" },
+    { "id": "award-012", "title": "三好学生", "level": "gold", "rank": "荣誉", "pos": { "left": "36%", "top": "77%" }, "delay": "delay-12", "category": "personal" },
+    { "id": "award-013", "title": "第九届全国青少年无人机大赛（重庆市赛）三等奖", "level": "bronze", "rank": "三等", "pos": { "left": "57%", "top": "9%" }, "delay": "delay-13", "category": "teaching" },
+    { "id": "award-014", "title": "首届重庆市中小学生STEM实践大赛 二等奖", "level": "silver", "rank": "二等", "pos": { "left": "75%", "top": "15%" }, "delay": "delay-14", "category": "teaching" },
+    { "id": "award-015", "title": "第四十届青少年科技创新大赛 二等奖", "level": "silver", "rank": "二等", "pos": { "left": "58%", "top": "33%" }, "delay": "delay-15", "category": "teaching" },
+    { "id": "award-016", "title": "第四十届青少年科技创新大赛 二等奖", "level": "silver", "rank": "二等", "pos": { "left": "77%", "top": "41%" }, "delay": "delay-16", "category": "teaching" },
+    { "id": "award-017", "title": "25年沙坪坝区中小学生科技节三阶魔方竞速个人赛 第一名", "level": "gold", "rank": "第一", "pos": { "left": "56%", "top": "57%" }, "delay": "delay-17", "category": "teaching" },
+    { "id": "award-018", "title": "25年沙坪坝区中小学生科技节三阶魔方竞速个人赛 第三名", "level": "bronze", "rank": "第三", "pos": { "left": "74%", "top": "64%" }, "delay": "delay-18", "category": "teaching" },
+    { "id": "award-019", "title": "VEX V5RC 重庆市二等奖", "level": "silver", "rank": "二等", "pos": { "left": "61%", "top": "80%" }, "delay": "delay-19", "category": "teaching" }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "id": "project-001",
+      "title": "校园智能物联温室",
+      "tags": ["Arduino", "IoT", "Sensors"],
+      "desc": "带领学生利用开源硬件搭建的智能温室系统，实现温湿度自动调节与远程监控。将物理实体与数字孪生完美结合。",
+      "img": "https://images.unsplash.com/photo-1530836369250-ef71a3a5e48c?q=80&w=800&auto=format&fit=crop",
+      "status": "ONLINE",
+      "statusLabel": "STATUS",
+      "theme": "cyan"
+    },
+    {
+      "id": "project-002",
+      "title": "Python数据分析",
+      "tags": ["Python", "Pandas", "Echarts"],
+      "desc": "校本课程开发项目，引导高中生使用Python对真实世界数据进行清洗、分析，并构建出极具视觉冲击力的交互式大屏。",
+      "img": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
+      "status": "v2.0",
+      "statusLabel": "BUILD",
+      "theme": "purple"
+    }
+  ]
+}

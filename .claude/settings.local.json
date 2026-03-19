@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find:*)",
+      "Bash(cd:*)",
+      "Bash(\"E:/code/personal/.env.example\":*)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Read(//c/Users/22739/.ssh/**)",
+      "Bash(ssh-keygen:*)",
+      "mcp__github__create_repository",
+      "Bash(git remote:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "id": "skill-001",
+      "title": "Frontend Development",
+      "desc": "构建流畅的数字体验",
+      "skills": ["React", "Vue.js", "TypeScript", "TailwindCSS", "Next.js"],
+      "glowColor": "34, 211, 238",
+      "icon": "<polyline points=\"16 18 22 12 16 6\"></polyline><polyline points=\"8 6 2 12 8 18\"></polyline>"
+    },
+    {
+      "id": "skill-002",
+      "title": "Backend & Architecture",
+      "desc": "设计稳健的底层支撑",
+      "skills": ["Node.js", "Python", "PostgreSQL", "Redis", "Docker"],
+      "glowColor": "99, 102, 241",
+      "icon": "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M21 12c0 1.66-4 3-9 3s-9-1.34-9-3\"/><path d=\"M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5\"/>"
+    },
+    {
+      "id": "skill-003",
+      "title": "Maker & Hardware",
+      "desc": "连接数字与物理世界",
+      "skills": ["Arduino", "Raspberry Pi", "ESP32", "3D Printing", "IoT / C++"],
+      "glowColor": "251, 191, 36",
+      "icon": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\" ry=\"2\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\"/><line x1=\"9\" y1=\"1\" x2=\"9\" y2=\"4\"/><line x1=\"15\" y1=\"1\" x2=\"15\" y2=\"4\"/><line x1=\"9\" y1=\"20\" x2=\"9\" y2=\"23\"/><line x1=\"15\" y1=\"20\" x2=\"15\" y2=\"23\"/><line x1=\"20\" y1=\"9\" x2=\"23\" y2=\"9\"/><line x1=\"20\" y1=\"14\" x2=\"23\" y2=\"14\"/><line x1=\"1\" y1=\"9\" x2=\"4\" y2=\"9\"/><line x1=\"1\" y1=\"14\" x2=\"4\" y2=\"14\"/>"
+    },
+    {
+      "id": "skill-004",
+      "title": "AI & Data",
+      "desc": "探索数据的无限可能",
+      "skills": ["Pandas", "TensorFlow", "OpenCV", "LangChain", "LLM Agents"],
+      "glowColor": "16, 185, 129",
+      "icon": "<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" y1=\"13.51\" x2=\"15.42\" y2=\"17.49\"/><line x1=\"15.41\" y1=\"6.51\" x2=\"8.59\" y2=\"10.49\"/>"
+    }
+  ]
+}
